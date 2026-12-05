@@ -386,10 +386,30 @@
     color: var(--ds-text);
     box-shadow: var(--ds-shadow-sm), 0 0 0 1px var(--ds-line);
   }
+  /* 초점 — 공통 :focus-visible(base 층)은 컴포넌트 층에 지고, 선택된 항목의 그림자가 덮는다.
+     세그먼트 틀이 overflow 로 바깥 고리를 자르므로 안쪽 고리로 */
+  .ds-seg__item:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ds-accent) 70%, transparent);
+  }
   .ds-seg__count {
     font-family: var(--ds-font-mono);
     font-size: 0.92em;
     color: var(--ds-text-3);
+  }
+
+  /* 휴대폰(굵은 포인터) — 작은 누르는 곳(xs 버튼·세그먼트 항목)을 보이는 크기는 그대로 두고 24px 넘게 넓힌다 */
+  @media (pointer: coarse) {
+    .ds-seg__item,
+    .ds-btn--xs {
+      position: relative;
+    }
+    .ds-seg__item::after,
+    .ds-btn--xs::after {
+      content: '';
+      position: absolute;
+      inset: -5px -2px;
+    }
   }
 
   /* ── 폼 ─────────────────────────────────────────────────────────── */

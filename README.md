@@ -32,3 +32,10 @@ npm install
 npm run dev          # 갤러리 http://localhost:5390
 npm run typecheck
 ```
+
+화면 점검(초점 표시·휴대폰 24px 누르는 곳·가로 넘침)은 빌드한 갤러리로 돌린다 — 0건이 기준.
+
+```bash
+npm run build:gallery
+node ~/.claude/skills/mydraco-ui-review/scripts/ui-runtime.mjs --url http://gallery.local --setup gallery/ui-review.setup.mjs
+```
