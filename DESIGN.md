@@ -45,7 +45,7 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | 컴포넌트 | 쓰임 |
 |---|---|
 | `Button` · `IconButton` | primary / secondary / soft / ghost / danger / danger-solid, md·sm·xs, `icon`, `loading` |
-| `Card` · `Panel` | 흰 면 + 1px 선. Panel 은 머리(제목·설명·동작) + 몸통, `flush` |
+| `Card` · `Panel` | 흰 면 + 1px 선. **Card 는 기본 여백이 없다** — 내용을 바로 넣으면 `padded`(16px)를 켜거나 여백 클래스를 준다(여백 없이는 글이 선에 붙는다). 제목이 있으면 Panel: 머리(제목·설명·동작) + 몸통(여백 있음), 몸통 여백을 빼려면 `flush` |
 | `Alert` | info / success / warning / danger / neutral, 제목·본문·동작·닫기 |
 | `Badge` · `Dot` · `Kbd` · `Label` | 상태 표시(soft·outline·solid, `dot` `pulse` `mono`), 키, 모노 마이크로 라벨 |
 | `Input` · `Textarea` · `Select` · `Field` | 폼 칸. label/hint/error 를 주면 Field 로 감싼다. Textarea `maxRows` 자동 높이 |
