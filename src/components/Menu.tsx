@@ -5,19 +5,29 @@ import { cx } from './cx';
 
 export type MenuItem = { label: ReactNode; icon?: IconName; onSelect: () => void; danger?: boolean; disabled?: boolean } | 'separator';
 
-/** 펼침 메뉴 — <details> 로 열고 닫는다. 바깥을 누르거나 항목을 고르면 닫힌다 */
+/** 펼침 메뉴 — <details> 로 열고 닫는다(트리거가 버튼이어도 열림). 바깥을 누르거나 항목을 고르면, Esc 로 닫힌다 */
 export function Menu({ trigger, items, align = 'right', className }: { trigger: ReactNode; items: MenuItem[]; align?: 'left' | 'right'; className?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (e: MouseEvent) => {
       if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false;
     };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && ref.current?.open && (ref.current.open = false);
     document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => (document.removeEventListener('mousedown', close), document.removeEventListener('keydown', esc));
   }, []);
   return (
     <details ref={ref} className={cx('ds-menu', align === 'left' && 'ds-menu--left', className)}>
-      <summary>{trigger}</summary>
+      {/* 트리거가 <button> 이면 클릭을 버튼이 받아 <summary> 가 열리지 않는다 — 직접 여닫는다 */}
+      <summary
+        onClick={(e) => {
+          e.preventDefault();
+          if (ref.current) ref.current.open = !ref.current.open;
+        }}
+      >
+        {trigger}
+      </summary>
       <div className="ds-menu__list" role="menu">
         {items.map((it, i) =>
           it === 'separator' ? (
