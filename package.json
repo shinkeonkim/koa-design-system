@@ -1,0 +1,32 @@
+{
+  "name": "my-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "개인 프로젝트용 디자인 시스템 — 토큰 · 기본 · 컴포넌트(React) · Tailwind v4 프리셋",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/css/styles.css",
+    "./tailwind.css": "./src/css/tailwind.css",
+    "./tokens.css": "./src/css/tokens.css"
+  },
+  "files": ["src", "DESIGN.md", "README.md"],
+  "scripts": {
+    "dev": "vite gallery",
+    "build:gallery": "vite build gallery --outDir ../dist-gallery --emptyOutDir",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.9.0",
+    "vite": "^7.0.0"
+  }
+}
