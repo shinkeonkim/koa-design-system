@@ -50,7 +50,7 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | `Badge` · `Dot` · `Kbd` · `Label` | 상태 표시(soft·outline·solid, `dot` `pulse` `mono`), 키, 모노 마이크로 라벨 |
 | `Input` · `Textarea` · `Select` · `Field` | 폼 칸. label/hint/error 를 주면 Field 로 감싼다. Textarea `maxRows` 자동 높이 |
 | `Checkbox` · `Switch` | 저장 버튼이 있으면 Checkbox, 바로 반영이면 Switch |
-| `Segmented` · `Tabs` | 필터·보기 방식 고르기(개수 표시) · 화면 안 구역 바꾸기 |
+| `Segmented` · `Tabs` | 값 고르기(필터·보기 방식·테마, 개수 표시) · 화면 안 구역 바꾸기(아래 선, 개수 알약, `size="sm"` 좁은 칸, `block` 너비 나눔, ←/→ 키). 구역을 바꾸면 Tabs, 같은 구역에서 값만 바꾸면 Segmented. 둘 다 세로 flex 안에서 줄어들지 않는다 |
 | `Stat` | 대시보드 숫자 칸(누르면 거르기 — `pressed`) |
 | `Progress` · `Spinner` · `Skeleton` · `EmptyState` | 진행, 불러오는 중, 빈 상태 |
 | `Dialog` | 네이티브 `<dialog>` — 초점 가두기·Esc·배경 누르면 닫기 |
