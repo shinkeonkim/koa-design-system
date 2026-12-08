@@ -15,16 +15,19 @@
   --ds-surface-2: #f1f1ee;
   --ds-surface-3: #e9e9e5;
   --ds-overlay: rgb(24 24 27 / 0.45);
+  --ds-overlay-soft: rgb(24 24 27 / 0.25); /* 서랍 — 뒤 화면이 보이게 */
 
   /* 글자 — 1 본문 · 2 보조 · 3 설명/비활성 */
   --ds-text: #18181b;
   --ds-text-2: #52525b;
-  --ds-text-3: #8a8a93;
+  --ds-text-3: #68686f; /* 바탕 4종 모두 4.5:1 넘게 (AA 본문) */
   --ds-text-inverse: #fafafa;
 
   /* 선 */
   --ds-line: #e4e4e0;
   --ds-line-strong: #d0d0ca;
+  /* 입력 칸·체크박스·꺼진 스위치의 테두리 — 조작 요소 경계는 3:1 넘게 (WCAG 1.4.11) */
+  --ds-control-line: #8a8a84;
 
   /* 강조 — 인디고 하나만. 누를 수 있는 것·지금 고른 것·초점 */
   --ds-accent: #4f46e5;
@@ -37,16 +40,25 @@
   --ds-success: #047857;
   --ds-success-soft: #e3f5ec;
   --ds-success-line: #a7dcc3;
-  --ds-warning: #b45309;
+  --ds-warning: #a84d07; /* 옅은 면(surface-2) 위 글자도 4.5:1 넘게 */
   --ds-warning-soft: #fdf3dc;
   --ds-warning-line: #f1d08f;
-  --ds-danger: #dc2626;
+  --ds-danger: #c81e1e; /* 옅은 위험 바탕 위 글자도 4.5:1 넘게 */
+  --ds-on-danger: #ffffff;
   --ds-danger-soft: #fdecec;
   --ds-danger-line: #f5b5b5;
   --ds-info: #0369a1;
   --ds-info-soft: #e4f2fb;
   --ds-info-line: #a9d3ee;
   --ds-neutral-soft: #ececea;
+
+  /* 범주 색 — 뜻 없는 구분(에이전트·라벨·차트 계열). 글자로 써도 4.5:1 넘게. 의미 색(성공·위험)을 대신하지 않는다 */
+  --ds-cat-1: #c2410c;
+  --ds-cat-2: #0f766e;
+  --ds-cat-3: #1d4ed8;
+  --ds-cat-4: #7c3aed;
+  --ds-cat-5: #be185d;
+  --ds-cat-6: #3f6212;
 
   /* 코드 */
   --ds-code-bg: #f3f3f0;
@@ -101,8 +113,16 @@
 
   /* 레이아웃 */
   --ds-sidebar-w: 224px;
+  /* 층 — 이 값만 쓴다. 화면 코드에 z-index 숫자를 직접 쓰지 않는다 */
+  --ds-z-sticky: 20;
+  --ds-z-dropdown: 30;
+  --ds-z-drawer: 40;
   --ds-z-dialog: 50;
   --ds-z-toast: 60;
+  --ds-z-top: 70;
+
+  /* 셀렉트 화살표 — 그림이라 currentColor 를 못 써서 테마마다 둔다 (색 = --ds-text-3) */
+  --ds-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2368686f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -115,10 +135,20 @@
     --ds-overlay: rgb(0 0 0 / 0.6);
     --ds-text: #ececef;
     --ds-text-2: #b4b4bb;
-    --ds-text-3: #7d7d86;
+    --ds-text-3: #93939c;
     --ds-text-inverse: #18181b;
     --ds-line: #2a2a2f;
     --ds-line-strong: #3a3a40;
+    --ds-control-line: #70707a;
+    --ds-on-danger: #1f0a0a;
+    --ds-overlay-soft: rgb(0 0 0 / 0.45);
+    --ds-cat-1: #fb923c;
+    --ds-cat-2: #5eead4;
+    --ds-cat-3: #93c5fd;
+    --ds-cat-4: #c4b5fd;
+    --ds-cat-5: #f9a8d4;
+    --ds-cat-6: #bef264;
+    --ds-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2393939c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --ds-accent: #a5b4fc;
     --ds-accent-strong: #c7d2fe;
     --ds-accent-soft: #23243d;
@@ -154,10 +184,20 @@
   --ds-overlay: rgb(0 0 0 / 0.6);
   --ds-text: #ececef;
   --ds-text-2: #b4b4bb;
-  --ds-text-3: #7d7d86;
+  --ds-text-3: #93939c;
   --ds-text-inverse: #18181b;
   --ds-line: #2a2a2f;
   --ds-line-strong: #3a3a40;
+  --ds-control-line: #70707a;
+  --ds-on-danger: #1f0a0a;
+  --ds-overlay-soft: rgb(0 0 0 / 0.45);
+  --ds-cat-1: #fb923c;
+  --ds-cat-2: #5eead4;
+  --ds-cat-3: #93c5fd;
+  --ds-cat-4: #c4b5fd;
+  --ds-cat-5: #f9a8d4;
+  --ds-cat-6: #bef264;
+  --ds-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2393939c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --ds-accent: #a5b4fc;
   --ds-accent-strong: #c7d2fe;
   --ds-accent-soft: #23243d;

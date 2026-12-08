@@ -27,24 +27,31 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     [dismiss],
   );
   const api = useMemo(() => ({ show, dismiss }), [show, dismiss]);
+  const render = (t: ToastItem) => {
+    const tone = t.tone ?? 'info';
+    return (
+      <div key={t.id} className={cx('ds-toast', tone !== 'info' && `ds-toast--${tone}`)}>
+        <Icon name={TOAST_ICON[tone]} className="ds-toast__icon" size={16} />
+        <div className="ds-toast__content">
+          <div className="ds-toast__title">{t.title}</div>
+          {t.body && <div className="ds-toast__body">{t.body}</div>}
+          {t.actions && <div className="ds-toast__actions">{t.actions}</div>}
+        </div>
+        <IconButton icon="x" label="닫기" size="xs" onClick={() => dismiss(t.id)} />
+      </div>
+    );
+  };
   return (
     <Ctx.Provider value={api}>
       {children}
-      <div className="ds-toast-region" aria-live="polite">
-        {items.map((t) => {
-          const tone = t.tone ?? 'info';
-          return (
-            <div key={t.id} className={cx('ds-toast', tone !== 'info' && `ds-toast--${tone}`)} role={tone === 'danger' ? 'alert' : 'status'}>
-              <Icon name={TOAST_ICON[tone]} className="ds-toast__icon" size={16} />
-              <div className="ds-toast__content">
-                <div className="ds-toast__title">{t.title}</div>
-                {t.body && <div className="ds-toast__body">{t.body}</div>}
-                {t.actions && <div className="ds-toast__actions">{t.actions}</div>}
-              </div>
-              <IconButton icon="x" label="닫기" size="xs" onClick={() => dismiss(t.id)} />
-            </div>
-          );
-        })}
+      {/* 위험은 assertive(바로 읽음), 나머지는 polite — 한 영역에 섞으면 겹쳐 두 번 읽히거나 위험이 밀린다 */}
+      <div className="ds-toast-region">
+        <div className="ds-toast-region__live" aria-live="assertive" aria-atomic="false">
+          {items.filter((t) => t.tone === 'danger').map(render)}
+        </div>
+        <div className="ds-toast-region__live" aria-live="polite" aria-atomic="false">
+          {items.filter((t) => t.tone !== 'danger').map(render)}
+        </div>
       </div>
     </Ctx.Provider>
   );

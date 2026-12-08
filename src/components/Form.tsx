@@ -2,10 +2,19 @@ import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type InputHT
 import { Icon, type IconName } from '../icons';
 import { cx } from './cx';
 
-export type FieldProps = { label?: ReactNode; hint?: ReactNode; error?: ReactNode; htmlFor?: string; className?: string; children: ReactNode };
+export type FieldProps = {
+  label?: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  htmlFor?: string;
+  /** 설명·오류 글의 id — 칸의 aria-describedby 로 잇는다 */
+  msgId?: string;
+  className?: string;
+  children: ReactNode;
+};
 
 /** 라벨 · 설명 · 오류를 붙인 폼 칸 */
-export function Field({ label, hint, error, htmlFor, className, children }: FieldProps) {
+export function Field({ label, hint, error, htmlFor, msgId, className, children }: FieldProps) {
   return (
     <div className={cx('ds-field', className)}>
       {label && (
@@ -14,13 +23,22 @@ export function Field({ label, hint, error, htmlFor, className, children }: Fiel
         </label>
       )}
       {children}
-      {error ? <span className="ds-field__error">{error}</span> : hint ? <span className="ds-field__hint">{hint}</span> : null}
+      {error ? (
+        <span id={msgId} className="ds-field__error">
+          {error}
+        </span>
+      ) : hint ? (
+        <span id={msgId} className="ds-field__hint">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
 
 export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
-  size?: 'sm' | 'md';
+  /** xs: 줄 안·툴바의 작은 칸(22px) */
+  size?: 'xs' | 'sm' | 'md';
   icon?: IconName;
   label?: ReactNode;
   hint?: ReactNode;
@@ -32,7 +50,7 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ size = 'md', icon, label, hint, error, wrapperClassName, className, id, ...rest }, ref) {
   const auto = useId();
   const fid = id ?? auto;
-  const input = <input ref={ref} id={fid} className={cx('ds-input', size === 'sm' && 'ds-input--sm', className)} aria-invalid={error ? true : undefined} {...rest} />;
+  const input = <input ref={ref} id={fid} className={cx('ds-input', size !== 'md' && `ds-input--${size}`, className)} aria-invalid={error ? true : undefined} aria-describedby={error || hint ? `${fid}-msg` : undefined} {...rest} />;
   const body = icon ? (
     <div className="ds-input-wrap">
       <Icon name={icon} />
@@ -43,7 +61,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ s
   );
   if (!label && !hint && !error) return wrapperClassName ? <div className={wrapperClassName}>{body}</div> : body;
   return (
-    <Field label={label} hint={hint} error={error} htmlFor={fid} className={wrapperClassName}>
+    <Field label={label} hint={hint} error={error} htmlFor={fid} msgId={`${fid}-msg`} className={wrapperClassName}>
       {body}
     </Field>
   );
@@ -84,33 +102,54 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       className={cx('ds-textarea', maxRows && 'ds-textarea--auto', className)}
       style={maxRows ? { resize: 'none', minHeight: 0, ...style } : style}
       aria-invalid={error ? true : undefined}
+      aria-describedby={error || hint ? `${fid}-msg` : undefined}
       {...rest}
     />
   );
   if (!label && !hint && !error) return wrapperClassName ? <div className={wrapperClassName}>{ta}</div> : ta;
   return (
-    <Field label={label} hint={hint} error={error} htmlFor={fid} className={wrapperClassName}>
+    <Field label={label} hint={hint} error={error} htmlFor={fid} msgId={`${fid}-msg`} className={wrapperClassName}>
       {ta}
     </Field>
   );
 });
 
-export type SelectOption = { value: string; label: ReactNode; disabled?: boolean };
+/** label 이 글자·숫자가 아니면(<option> 안에는 글자만 들어간다) text 를 보여 준다 — 둘 다 없으면 value */
+export type SelectOption = { value: string; label: ReactNode; text?: string; disabled?: boolean };
 export type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'onChange'> & {
   options: SelectOption[];
   value: string;
   onChange: (value: string) => void;
-  size?: 'sm' | 'md';
+  /** xs: 줄 안·툴바의 작은 칸(22px) */
+  size?: 'xs' | 'sm' | 'md';
+  /** ghost: 테두리 없이 글자만 — 줄 안에서 값만 바꾸는 곳(올리면 테두리) */
+  variant?: 'default' | 'ghost';
+  /** 칸 폭을 내용에 맞춘다(툴바·줄 안). 기본은 가로 전체 */
+  inline?: boolean;
   label?: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  /** 맨 위 빈 값(""). 「동작 select」(고르면 바로 무언가 하고 "" 로 돌아가는 것)는 placeholder 를 고를 수 없는 첫 줄로 둔다 */
   placeholder?: string;
+  wrapperClassName?: string;
 };
 
+const optionText = (o: SelectOption) => (typeof o.label === 'string' || typeof o.label === 'number' ? String(o.label) : (o.text ?? o.value));
+
 /** 브라우저 기본 셀렉트를 같은 높이·테두리로 */
-export function Select({ options, value, onChange, size = 'md', label, placeholder, className, id, ...rest }: SelectProps) {
+export function Select({ options, value, onChange, size = 'md', variant = 'default', inline, label, hint, error, placeholder, className, wrapperClassName, id, ...rest }: SelectProps) {
   const auto = useId();
   const fid = id ?? auto;
   const el = (
-    <select id={fid} className={cx('ds-select', size === 'sm' && 'ds-select--sm', className)} value={value} onChange={(e) => onChange(e.target.value)} {...rest}>
+    <select
+      id={fid}
+      className={cx('ds-select', size !== 'md' && `ds-select--${size}`, variant === 'ghost' && 'ds-select--ghost', (inline || variant === 'ghost') && 'ds-select--inline', className)}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error || hint ? `${fid}-msg` : undefined}
+      {...rest}
+    >
       {placeholder !== undefined && (
         <option value="" disabled>
           {placeholder}
@@ -118,13 +157,13 @@ export function Select({ options, value, onChange, size = 'md', label, placehold
       )}
       {options.map((o) => (
         <option key={o.value} value={o.value} disabled={o.disabled}>
-          {typeof o.label === 'string' ? o.label : o.value}
+          {optionText(o)}
         </option>
       ))}
     </select>
   );
-  return label ? (
-    <Field label={label} htmlFor={fid}>
+  return label || hint || error ? (
+    <Field label={label} hint={hint} error={error} htmlFor={fid} msgId={`${fid}-msg`} className={wrapperClassName}>
       {el}
     </Field>
   ) : (

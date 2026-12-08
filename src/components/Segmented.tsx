@@ -47,20 +47,33 @@ export type TabsProps<T extends string> = {
   size?: 'sm' | 'md';
   /** 탭이 너비를 나눠 갖는다 — 좁은 칸에서 */
   block?: boolean;
+  /** vertical: 왼쪽 세로 목록(설정 화면처럼). ↑/↓ 로 옮긴다 */
+  orientation?: 'horizontal' | 'vertical';
+  /** 탭과 내용 칸을 잇는 이름 — 주면 탭에 id·aria-controls 가 붙는다. 내용 칸에는 tabPanelProps(idPrefix, value) */
+  idPrefix?: string;
   className?: string;
   label?: string;
 };
 
+/** 탭 내용 칸에 펼쳐 넣는 속성 — <div {...tabPanelProps('settings', tab)}> */
+export function tabPanelProps(idPrefix: string, value: string) {
+  return { id: `${idPrefix}-panel-${value}`, role: 'tabpanel' as const, 'aria-labelledby': `${idPrefix}-tab-${value}`, tabIndex: 0 };
+}
+
 /**
  * 화면 안 구역 바꾸기 — 아래 선으로 지금 탭을 표시한다. 값 고르기(필터·보기 방식)는 Segmented.
  * 높이가 빠듯한 세로 flex 안에서도 줄어들지 않는다(flex-shrink 0). 넘치면 가로로 스크롤(막대는 숨김).
- * 키보드: ←/→ 로 옆 탭, Home/End 로 처음·끝 (WAI-ARIA tabs, 선택이 초점을 따라간다)
+ * 키보드: ←/→(세로면 ↑/↓) 로 옆 탭, Home/End 로 처음·끝 (WAI-ARIA tabs, 선택이 초점을 따라간다)
  */
-export function Tabs<T extends string>({ tabs, value, onChange, size = 'md', block, className, label }: TabsProps<T>) {
+export function Tabs<T extends string>({ tabs, value, onChange, size = 'md', block, orientation = 'horizontal', idPrefix, className, label }: TabsProps<T>) {
   const usable = tabs.filter((t) => !t.disabled);
+  const vertical = orientation === 'vertical';
+  const [prevKey, nextKey] = vertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = usable.findIndex((t) => t.value === value);
-    const next = e.key === 'ArrowRight' ? usable[(i + 1) % usable.length] : e.key === 'ArrowLeft' ? usable[(i - 1 + usable.length) % usable.length] : e.key === 'Home' ? usable[0] : e.key === 'End' ? usable.at(-1) : null;
+    // 지금 초점이 있는 탭 기준(없으면 고른 탭) — 선택과 초점이 어긋난 때에도 옆 탭으로 간다
+    const focused = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]')?.dataset.tab;
+    const i = usable.findIndex((t) => t.value === (focused ?? value));
+    const next = e.key === nextKey ? usable[(i + 1) % usable.length] : e.key === prevKey ? usable[(i - 1 + usable.length) % usable.length] : e.key === 'Home' ? usable[0] : e.key === 'End' ? usable.at(-1) : null;
     if (!next) return;
     e.preventDefault();
     onChange(next.value);
@@ -69,11 +82,30 @@ export function Tabs<T extends string>({ tabs, value, onChange, size = 'md', blo
     el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
   return (
-    <div role="tablist" aria-label={label} onKeyDown={onKey} className={cx('ds-tabs', size === 'sm' && 'ds-tabs--sm', block && 'ds-tabs--block', className)}>
+    <div
+      role="tablist"
+      aria-label={label}
+      aria-orientation={vertical ? 'vertical' : undefined}
+      onKeyDown={onKey}
+      className={cx('ds-tabs', size === 'sm' && 'ds-tabs--sm', block && !vertical && 'ds-tabs--block', vertical && 'ds-tabs--vertical', className)}
+    >
       {tabs.map((t) => {
         const on = t.value === value;
         return (
-          <button key={t.value} data-tab={t.value} type="button" role="tab" className="ds-tab" aria-selected={on} tabIndex={on ? 0 : -1} disabled={t.disabled} title={t.title} onClick={() => onChange(t.value)}>
+          <button
+            key={t.value}
+            data-tab={t.value}
+            type="button"
+            role="tab"
+            id={idPrefix ? `${idPrefix}-tab-${t.value}` : undefined}
+            aria-controls={idPrefix ? `${idPrefix}-panel-${t.value}` : undefined}
+            className="ds-tab"
+            aria-selected={on}
+            tabIndex={on ? 0 : -1}
+            disabled={t.disabled}
+            title={t.title}
+            onClick={() => onChange(t.value)}
+          >
             {t.icon && <Icon name={t.icon} />}
             <span className="ds-tab__label">{t.label}</span>
             {t.count !== undefined && <span className="ds-tab__count">{t.count}</span>}

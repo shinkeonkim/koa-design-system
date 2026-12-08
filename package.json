@@ -10,11 +10,18 @@
     "./tailwind.css": "./src/css/tailwind.css",
     "./tokens.css": "./src/css/tokens.css"
   },
-  "files": ["src", "DESIGN.md", "README.md"],
+  "files": [
+    "src",
+    "DESIGN.md",
+    "README.md",
+    "scripts"
+  ],
   "scripts": {
     "dev": "vite gallery",
     "build:gallery": "vite build gallery --outDir ../dist-gallery --emptyOutDir",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "count:handmade": "node scripts/count-handmade.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
