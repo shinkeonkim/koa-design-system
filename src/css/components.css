@@ -558,7 +558,8 @@
   .ds-input:disabled,
   .ds-textarea:disabled,
   .ds-select:disabled {
-    background: var(--ds-surface-2);
+    /* background 단축 속성은 셀렉트 화살표(background-image)까지 지운다 — 색만 바꾼다 */
+    background-color: var(--ds-surface-2);
     color: var(--ds-text-3);
     cursor: not-allowed;
   }
