@@ -19,11 +19,16 @@ export async function steps(page, { origin, check }) {
   await page.goto(`${origin}/`);
   await page.waitForLoadState('networkidle');
   await check('첫 화면');
-  // 메뉴를 연 뒤도 본다
-  const trigger = page.locator('button', { hasText: /메뉴|더 보기|Menu/ }).first();
-  if (await trigger.count()) {
+  // 메뉴·대화상자·서랍을 연 뒤도 본다
+  for (const [name, label] of [
+    ['메뉴 연 뒤', /^메뉴$/],
+    ['대화상자 연 뒤', /대화상자 열기/],
+    ['서랍 연 뒤', /서랍 열기/],
+  ]) {
+    const trigger = page.getByRole('button', { name: label }).first();
+    if (!(await trigger.count())) continue;
     await trigger.click();
-    await check('메뉴 연 뒤');
+    await check(name);
     await page.keyboard.press('Escape');
   }
 }

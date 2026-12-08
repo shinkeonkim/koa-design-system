@@ -12,6 +12,7 @@
   --color-fg-3: var(--ds-text-3);
   --color-line: var(--ds-line);
   --color-line-strong: var(--ds-line-strong);
+  --color-control-line: var(--ds-control-line);
   --color-accent: var(--ds-accent);
   --color-accent-strong: var(--ds-accent-strong);
   --color-accent-soft: var(--ds-accent-soft);
@@ -26,11 +27,18 @@
   --color-danger: var(--ds-danger);
   --color-danger-soft: var(--ds-danger-soft);
   --color-danger-line: var(--ds-danger-line);
+  --color-on-danger: var(--ds-on-danger);
   --color-info: var(--ds-info);
   --color-info-soft: var(--ds-info-soft);
   --color-info-line: var(--ds-info-line);
   --color-neutral-soft: var(--ds-neutral-soft);
   --color-code: var(--ds-code-bg);
+  --color-cat-1: var(--ds-cat-1);
+  --color-cat-2: var(--ds-cat-2);
+  --color-cat-3: var(--ds-cat-3);
+  --color-cat-4: var(--ds-cat-4);
+  --color-cat-5: var(--ds-cat-5);
+  --color-cat-6: var(--ds-cat-6);
 
   --font-sans: var(--ds-font-sans);
   --font-mono: var(--ds-font-mono);

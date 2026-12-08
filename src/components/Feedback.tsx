@@ -31,9 +31,27 @@ export function Skeleton({ className, style, ...rest }: HTMLAttributes<HTMLDivEl
   return <div className={cx('ds-skeleton', className)} style={{ height: 14, ...style }} aria-hidden {...rest} />;
 }
 
-export type EmptyStateProps = { icon?: IconName; title: ReactNode; description?: ReactNode; action?: ReactNode; compact?: boolean; className?: string };
+export type EmptyStateProps = {
+  icon?: IconName;
+  title: ReactNode;
+  description?: ReactNode;
+  action?: ReactNode;
+  /** 아이콘 없이 작게 — 표·카드 안 */
+  compact?: boolean;
+  /** 한 줄 — 목록 자리에 「아직 … 없습니다 — 설명」. 가운데 정렬 없이 왼쪽에 */
+  inline?: boolean;
+  className?: string;
+};
 
-export function EmptyState({ icon = 'inbox', title, description, action, compact, className }: EmptyStateProps) {
+export function EmptyState({ icon = 'inbox', title, description, action, compact, inline, className }: EmptyStateProps) {
+  if (inline)
+    return (
+      <div className={cx('ds-empty', 'ds-empty--inline', className)}>
+        <span className="ds-empty__title">{title}</span>
+        {description && <span className="ds-empty__desc">{description}</span>}
+        {action}
+      </div>
+    );
   return (
     <div className={cx('ds-empty', compact && 'ds-empty--compact', className)}>
       {!compact && (

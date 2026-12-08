@@ -20,6 +20,37 @@ export function Card({ padded, interactive, selected, subtle, className, ...rest
   );
 }
 
+export type CardHeaderProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+  title?: ReactNode;
+  description?: ReactNode;
+  icon?: ReactNode;
+  actions?: ReactNode;
+  /** 제목 태그 — 화면 안 제목 단계에 맞춘다. 기본 h3 */
+  as?: 'h2' | 'h3' | 'h4';
+};
+
+/**
+ * 카드 머리 — 제목·설명·동작 한 줄(아래 선). Card 안에서 몸통을 직접 그릴 때 쓴다.
+ * 머리 + 여백 있는 몸통이 다면 Panel 이 더 짧다.
+ */
+export function CardHeader({ title, description, icon, actions, as: H = 'h3', className, children, ...rest }: CardHeaderProps) {
+  return (
+    <header className={cx('ds-card__header', className)} {...rest}>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        {title && (
+          <H className="ds-card__title">
+            {icon}
+            {title}
+          </H>
+        )}
+        {description && <p className="ds-card__desc">{description}</p>}
+        {children}
+      </div>
+      {actions && <div className="ds-card__actions">{actions}</div>}
+    </header>
+  );
+}
+
 export type PanelProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title?: ReactNode;
   description?: ReactNode;
@@ -34,20 +65,7 @@ export type PanelProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
 export function Panel({ title, description, icon, actions, flush, className, bodyClassName, children, ...rest }: PanelProps) {
   return (
     <section className={cx('ds-card', className)} {...rest}>
-      {(title || actions) && (
-        <header className="ds-card__header">
-          <div style={{ minWidth: 0 }}>
-            {title && (
-              <h3 className="ds-card__title">
-                {icon}
-                {title}
-              </h3>
-            )}
-            {description && <p className="ds-card__desc">{description}</p>}
-          </div>
-          {actions && <div className="ds-card__actions">{actions}</div>}
-        </header>
-      )}
+      {(title || actions) && <CardHeader title={title} description={description} icon={icon} actions={actions} />}
       <div className={cx(!flush && 'ds-card__body', bodyClassName)}>{children}</div>
     </section>
   );
