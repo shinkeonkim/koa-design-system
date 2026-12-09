@@ -207,3 +207,55 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
     </label>
   );
 }
+
+export type RangeProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'type' | 'value' | 'min' | 'max' | 'step'> & {
+  value: number;
+  onChange: (value: number) => void;
+  min: number;
+  max: number;
+  step?: number;
+  label?: ReactNode;
+  hint?: ReactNode;
+  /** 라벨 줄 오른쪽에 보일 지금 값 — 주지 않으면 숫자 그대로 */
+  format?: (value: number) => ReactNode;
+  wrapperClassName?: string;
+};
+
+/** 슬라이더 — 범위 안의 값(음량·속도·지연 보정). 지금 값은 라벨 줄 오른쪽 <output> 으로 읽어 준다 */
+export function Range({ value, onChange, min, max, step = 1, label, hint, format, wrapperClassName, className, id, style, ...rest }: RangeProps) {
+  const auto = useId();
+  const fid = id ?? auto;
+  const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+  return (
+    <div className={cx('ds-field', wrapperClassName)}>
+      {label && (
+        <div className="ds-range__head">
+          <label className="ds-field__label" htmlFor={fid}>
+            {label}
+          </label>
+          <output className="ds-range__value" htmlFor={fid}>
+            {format ? format(value) : value}
+          </output>
+        </div>
+      )}
+      <input
+        id={fid}
+        type="range"
+        className={cx('ds-range', className)}
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-describedby={hint ? `${fid}-msg` : undefined}
+        style={{ ['--_pct' as string]: `${pct}%`, ...style }}
+        {...rest}
+      />
+      {hint && (
+        <span id={`${fid}-msg`} className="ds-field__hint">
+          {hint}
+        </span>
+      )}
+    </div>
+  );
+}

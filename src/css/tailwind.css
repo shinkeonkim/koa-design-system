@@ -50,6 +50,8 @@
   --text-lg: var(--ds-text-lg);
   --text-xl: var(--ds-text-xl);
   --text-2xl: var(--ds-text-2xl);
+  --text-3xl: var(--ds-text-3xl);
+  --text-4xl: var(--ds-text-4xl);
 
   --radius-xs: var(--ds-radius-xs);
   --radius-sm: var(--ds-radius-sm);

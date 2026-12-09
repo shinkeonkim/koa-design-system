@@ -5,6 +5,8 @@ import { cx } from './cx';
 
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   tone?: Tone;
+  /** 범주 색(1~6) — 뜻 없는 구분(난이도·라벨·계열). 주면 tone 대신 쓴다 */
+  cat?: 1 | 2 | 3 | 4 | 5 | 6;
   variant?: 'soft' | 'outline' | 'solid';
   size?: 'sm' | 'md';
   icon?: IconName;
@@ -16,10 +18,10 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 /** 짧은 상태 표시. 색만으로 뜻을 전하지 않도록 항상 글자를 넣는다 */
-export function Badge({ tone = 'neutral', variant = 'soft', size = 'sm', icon, dot, pulse, mono, className, children, ...rest }: BadgeProps) {
+export function Badge({ tone = 'neutral', cat, variant = 'soft', size = 'sm', icon, dot, pulse, mono, className, children, ...rest }: BadgeProps) {
   return (
     <span
-      className={cx('ds-badge', tone !== 'neutral' && `ds-badge--${tone}`, variant !== 'soft' && `ds-badge--${variant}`, size === 'md' && 'ds-badge--md', mono && 'ds-badge--mono', className)}
+      className={cx('ds-badge', cat ? `ds-badge--cat-${cat}` : tone !== 'neutral' && `ds-badge--${tone}`, variant !== 'soft' && `ds-badge--${variant}`, size === 'md' && 'ds-badge--md', mono && 'ds-badge--mono', className)}
       {...rest}
     >
       {dot && <span className={cx('ds-dot', pulse && 'ds-dot--pulse')} style={{ width: 6, height: 6 }} aria-hidden />}
