@@ -43,7 +43,7 @@ scripts/                check-contrast(토큰 대비) · count-handmade(앱의 �
 | 층 | `--ds-z-sticky 20` `-dropdown 30` `-drawer 40` `-dialog 50` `-toast 60` `-top 70` | 숫자를 직접 쓰지 않는다. 네이티브 `<dialog>` 는 맨 위 층이라 따로 필요 없다 |
 | 간격 | `--ds-space-1..10` (4px 단위) | |
 | 모서리 | `xs 4` `sm 6` `md 10` `lg 14` `pill` | 배지 xs·버튼 sm·카드 md·대화상자 lg |
-| 글자 | `2xs 11` `xs 12` `sm 13` `md 14` `lg 16` `xl 20` `2xl 24` | 11px 아래는 두지 않는다 — 10px 이 필요해 보이면 2xs + 굵기·색으로 위계를 준다 |
+| 글자 | `2xs 11` `xs 12` `sm 13` `md 14` `lg 16` `xl 20` `2xl 24` · `3xl 32` `4xl 48` | 11px 아래는 두지 않는다 — 10px 이 필요해 보이면 2xs + 굵기·색으로 위계를 준다. 3xl·4xl 은 표시용(곡 제목·결과 점수처럼 화면에 한두 번) — 본문·조작에는 쓰지 않는다 |
 | 조작 높이 | `--ds-control-h 34` `-sm 28` `-xs 22` | 버튼·입력·셀렉트 md/sm/xs |
 
 Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text-fg-3` `border-line` `border-control-line`
@@ -61,9 +61,10 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | `Card` · `CardHeader` · `Panel` | 흰 면 + 1px 선. **Card 는 기본 여백이 없다** — `padded`(16px) 또는 여백 클래스. 몸통을 직접 그리면 Card + CardHeader(제목·설명·동작, 아래 선), 머리 + 여백 있는 몸통이면 Panel(`flush` 로 몸통 여백 빼기) |
 | `List` · `ListItem` | 고를 수 있는 목록 줄 — 앞(아이콘)·제목·설명·뒤(배지·시각), `current`(aria-current), `onClick`→button · `href`→a, sm, `wrap`, List `divided` |
 | `Alert` | info / success / warning / danger / neutral, 제목·본문·동작·닫기 |
-| `Badge` · `Dot` · `Kbd` · `Label` | 상태 표시(soft·outline·solid, `dot` `pulse` `mono`), 키, 모노 마이크로 라벨. 누를 수 있으면 Badge 가 아니라 Chip |
+| `Badge` · `Dot` · `Kbd` · `Label` | 상태 표시(soft·outline·solid, `dot` `pulse` `mono`), **`cat`(1~6) 범주 배지** — 뜻 없는 구분(난이도·라벨·계열), 키, 모노 마이크로 라벨. 누를 수 있으면 Badge 가 아니라 Chip |
 | `Input` · `Textarea` · `Select` · `Field` | 폼 칸. label/hint/error 를 주면 Field 로 감싸고 `aria-describedby` 로 잇는다. Input·Select `size` md·sm·**xs**, Select `variant="ghost"`(테두리 없이 줄 안) · `inline`(내용 폭). Textarea `maxRows` 자동 높이 |
 | `Checkbox` · `Switch` | 저장 버튼이 있으면 Checkbox, 바로 반영이면 Switch |
+| `Range` | 범위 안의 값(음량·속도·지연 보정). 지금 값은 라벨 줄 오른쪽 `<output>`(`format`), `hint`. 맨 HTML 은 `.ds-range` + `style="--_pct: 40%"` 로 채운 부분을 그린다 |
 | `Segmented` · `Tabs` | 값 고르기 · 화면 안 구역 바꾸기. Tabs: 아래 선, 개수 알약, `size="sm"`, `block`, **`orientation="vertical"`**(설정 화면 왼쪽 목록, ↑/↓), **`idPrefix` + `tabPanelProps()`** 로 내용 칸 연결 |
 | `Stat` | 대시보드 숫자 칸(누르면 거르기 — `pressed`) |
 | `Progress` · `Spinner` · `Skeleton` · `EmptyState` | 진행, 불러오는 중, 빈 상태(`compact` 카드 안 · **`inline`** 목록 자리 한 줄) |
@@ -82,6 +83,8 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | 툴바의 덜 중요한 동작 | `Button variant="ghost"` (아이콘만이면 `IconButton`) | link — 링크는 글 흐름 안에서만 |
 | 고정·알림처럼 켜고 끄는 아이콘 | `IconButton pressed` | 색만 바꾼 아이콘 |
 | 하나만 고르는 값(보기 방식·기간) | `Segmented` | Chip 여럿 |
+| 범위 안의 숫자(음량·속도·지연) | `Range` | 맨 `<input type="range">` + `accent-color` |
+| 뜻 없는 구분 배지(난이도·계열) | `Badge cat={n}` | 의미 색(success·danger)을 빌려 쓰기, 손수 hex |
 | 여러 개를 켜고 끄는 필터·태그 | `Chip selected` / `onRemove` | Segmented |
 | 화면 안 구역 바꾸기 | `Tabs` (왼쪽 목록이면 `orientation="vertical"`) | 손수 `role="tablist"`, Segmented |
 | 목록에서 하나를 골라 옆에 열기 | `ListItem current` | `<button className="w-full text-left …">` |

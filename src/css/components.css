@@ -349,6 +349,34 @@
     --_bg: var(--ds-info-soft);
     --_ln: var(--ds-info-line);
   }
+  /* 범주 배지 — 뜻 없는 구분(난이도·라벨·계열). 의미 색(성공·위험)을 대신하지 않는다. 글자는 cat 색, 바탕은 옅은 면 */
+  .ds-badge--cat-1,
+  .ds-badge--cat-2,
+  .ds-badge--cat-3,
+  .ds-badge--cat-4,
+  .ds-badge--cat-5,
+  .ds-badge--cat-6 {
+    --_bg: var(--ds-surface-2);
+    --_ln: var(--ds-line-strong);
+  }
+  .ds-badge--cat-1 {
+    --_c: var(--ds-cat-1);
+  }
+  .ds-badge--cat-2 {
+    --_c: var(--ds-cat-2);
+  }
+  .ds-badge--cat-3 {
+    --_c: var(--ds-cat-3);
+  }
+  .ds-badge--cat-4 {
+    --_c: var(--ds-cat-4);
+  }
+  .ds-badge--cat-5 {
+    --_c: var(--ds-cat-5);
+  }
+  .ds-badge--cat-6 {
+    --_c: var(--ds-cat-6);
+  }
   .ds-badge--outline {
     background: transparent;
     border-color: var(--_ln);
@@ -689,6 +717,82 @@
     transform: translateX(12px);
   }
   .ds-switch--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* 슬라이더 — 범위 안의 값(음량·속도·지연 보정). 지금 값은 라벨 줄 오른쪽 <output> 에.
+     채운 부분은 --_pct(0~100%) 로 그린다 — React Range 가 넣고, 맨 HTML 은 input 때 style 로 넣는다 */
+  .ds-range__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ds-range__value {
+    font-family: var(--ds-font-mono);
+    font-size: var(--ds-text-xs);
+    color: var(--ds-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: var(--ds-control-h-sm);
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .ds-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: var(--ds-radius-pill);
+    border: 1px solid var(--ds-control-line);
+    background: linear-gradient(to right, var(--ds-accent) var(--_pct, 0%), var(--ds-surface-3) var(--_pct, 0%));
+  }
+  .ds-range::-moz-range-track {
+    height: 6px;
+    border-radius: var(--ds-radius-pill);
+    border: 1px solid var(--ds-control-line);
+    background: var(--ds-surface-3);
+  }
+  .ds-range::-moz-range-progress {
+    height: 6px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-accent);
+  }
+  .ds-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--ds-accent);
+    border: 2px solid var(--ds-surface);
+    box-shadow: 0 0 0 1px var(--ds-accent);
+    transition: box-shadow var(--ds-duration) var(--ds-ease);
+  }
+  .ds-range::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ds-accent);
+    border: 2px solid var(--ds-surface);
+    box-shadow: 0 0 0 1px var(--ds-accent);
+  }
+  /* 초점 고리는 상자가 아니라 손잡이에 — 전역 :focus-visible 의 그림자를 끈다 */
+  .ds-range:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .ds-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 1px var(--ds-accent), var(--ds-focus);
+  }
+  .ds-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 1px var(--ds-accent), var(--ds-focus);
+  }
+  .ds-range:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }

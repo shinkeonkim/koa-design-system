@@ -93,6 +93,9 @@
   --ds-text-lg: 1rem; /* 16 */
   --ds-text-xl: 1.25rem; /* 20 */
   --ds-text-2xl: 1.5rem; /* 24 */
+  /* 큰 글자 — 화면 하나에 한두 번(곡 제목·결과 점수 같은 표시용 제목·숫자). 본문·조작에는 쓰지 않는다 */
+  --ds-text-3xl: 2rem; /* 32 */
+  --ds-text-4xl: 3rem; /* 48 */
   --ds-leading: 1.55;
   --ds-tracking-label: 0.04em;
 

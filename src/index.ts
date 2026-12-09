@@ -7,7 +7,7 @@ export { List, ListItem, type ListProps, type ListItemProps } from './components
 export { Card, CardHeader, Panel, type CardProps, type CardHeaderProps, type PanelProps } from './components/Card';
 export { Alert, type AlertProps, type Tone } from './components/Alert';
 export { Badge, Dot, Kbd, type BadgeProps } from './components/Badge';
-export { Field, type FieldProps, Input, Textarea, Select, Checkbox, Switch, type InputProps, type TextareaProps, type SelectProps, type SelectOption, type CheckboxProps, type SwitchProps } from './components/Form';
+export { Field, type FieldProps, Input, Textarea, Select, Checkbox, Switch, Range, type InputProps, type TextareaProps, type SelectProps, type SelectOption, type CheckboxProps, type SwitchProps, type RangeProps } from './components/Form';
 export { Segmented, Tabs, tabPanelProps, type SegmentedProps, type SegmentedOption, type TabsProps, type TabItem } from './components/Segmented';
 export { Progress, Spinner, Skeleton, EmptyState, Stat, type ProgressProps, type EmptyStateProps, type StatProps } from './components/Feedback';
 export { Dialog, type DialogProps } from './components/Dialog';

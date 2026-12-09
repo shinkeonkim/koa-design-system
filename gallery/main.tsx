@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import '../src/css/styles.css';
 import {
   Alert, AppShell, Badge, Button, Card, CardHeader, Checkbox, Chip, Combobox, DescriptionList, Dialog, Dot, EmptyState, Icon, ICON_NAMES, IconButton, Input, Kbd, Label,
-  List, ListItem, Menu, NavItem, NavSection, Page, PageHeader, Panel, Progress, Segmented, Select, Sidebar, Skeleton, Spinner, Stat, Switch, Table, Tabs, Textarea,
+  List, ListItem, Menu, NavItem, NavSection, Page, PageHeader, Panel, Progress, Range, Segmented, Select, Sidebar, Skeleton, Spinner, Stat, Switch, Table, Tabs, Textarea,
   ToastProvider, applyTheme, tabPanelProps, useToast, type IconName, type ThemeMode,
 } from '../src';
 
@@ -92,6 +92,8 @@ function Gallery() {
   const [vtab, setVtab] = useState('general');
   const [chk, setChk] = useState(true);
   const [sw, setSw] = useState(false);
+  const [vol, setVol] = useState(80);
+  const [offset, setOffset] = useState(0);
   const [sel, setSel] = useState('sonnet');
   const [effort, setEffort] = useState('high');
   const [combo, setCombo] = useState<string | null>(null);
@@ -225,6 +227,10 @@ function Gallery() {
             <Badge tone="accent" variant="solid">NEW</Badge>
             <Badge mono>ABC-123</Badge>
             <Badge size="md" tone="accent">md 배지</Badge>
+            <Badge cat={2} mono>N 3</Badge>
+            <Badge cat={1} mono>H 7</Badge>
+            <Badge cat={5} mono>E 14</Badge>
+            <Badge cat={4} variant="outline">범주 outline</Badge>
             <Dot tone="success" /> <Dot tone="warning" pulse /> <Dot />
             <span><Kbd>⌘</Kbd> <Kbd>N</Kbd></span>
             <Label>마이크로 라벨</Label>
@@ -247,6 +253,10 @@ function Gallery() {
           <div className="ds-row" style={{ marginTop: 16, ['--ds-gap' as string]: '20px' }}>
             <Checkbox checked={chk} onChange={setChk} label="worktree 만들기" description="레포 최상위에서 따로 된 작업 폴더" />
             <Switch checked={sw} onChange={setSw} label="끝나면 다음 것 자동으로" />
+          </div>
+          <div className="ds-grid" style={{ marginTop: 16, ['--ds-min' as string]: '260px' }}>
+            <Range label="음량" value={vol} onChange={setVol} min={0} max={100} step={5} format={(v) => `${v}%`} />
+            <Range label="싱크 보정" hint="소리보다 늦게 쳐야 맞으면 + 쪽으로" value={offset} onChange={setOffset} min={-300} max={300} step={5} format={(v) => `${v > 0 ? '+' : ''}${v}ms`} />
           </div>
           <div className="ds-row" style={{ marginTop: 16 }}>
             <Label>툴바 · 줄 안</Label>
