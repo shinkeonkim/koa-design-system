@@ -16,6 +16,9 @@
   --ds-surface-3: #e9e9e5;
   --ds-overlay: rgb(24 24 27 / 0.45);
   --ds-overlay-soft: rgb(24 24 27 / 0.25); /* 서랍 — 뒤 화면이 보이게 */
+  --ds-terminal-bg: #18181b;
+  --ds-terminal-fg: #e4e4e7;
+  --ds-terminal-muted: #a1a1aa;
 
   /* 글자 — 1 본문 · 2 보조 · 3 설명/비활성 */
   --ds-text: #18181b;
@@ -145,6 +148,9 @@
     --ds-control-line: #70707a;
     --ds-on-danger: #1f0a0a;
     --ds-overlay-soft: rgb(0 0 0 / 0.45);
+    --ds-terminal-bg: #0b0b0d;
+    --ds-terminal-fg: #e4e4e7;
+    --ds-terminal-muted: #a1a1aa;
     --ds-cat-1: #fb923c;
     --ds-cat-2: #5eead4;
     --ds-cat-3: #93c5fd;
@@ -194,6 +200,9 @@
   --ds-control-line: #70707a;
   --ds-on-danger: #1f0a0a;
   --ds-overlay-soft: rgb(0 0 0 / 0.45);
+  --ds-terminal-bg: #0b0b0d;
+  --ds-terminal-fg: #e4e4e7;
+  --ds-terminal-muted: #a1a1aa;
   --ds-cat-1: #fb923c;
   --ds-cat-2: #5eead4;
   --ds-cat-3: #93c5fd;

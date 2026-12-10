@@ -4,12 +4,15 @@
 oh-my-blog 의 **Tailwind v4 `@theme`·모노 대문자 마이크로 라벨·인디고 강조**를 합쳐 새로 만들었습니다.
 데스크톱 도구(세션 관제 등)처럼 정보가 빽빽한 화면을 1순위로 둡니다 — 본문 14px, 조작 높이 34/28/22px.
 
+이 문서는 **무엇으로 그리는지**(토큰·컴포넌트)를, [UX.md](UX.md) 는 **어떻게 동작하고 무엇이라고 말하는지**(글쓰기·상태·피드백·위험한 동작·폼·화면 틀·키보드)를 정합니다.
+
 ```
 src/css/tokens.css      1 토큰   — 색·간격·모서리·글자·그림자·층. 값은 여기서만
 src/css/base.css        2 기본   — 태그 기본값 (@layer base)
 src/css/components.css  3 컴포넌트 — ds-* 클래스, React 컴포넌트와 1:1 (@layer components)
 src/css/tailwind.css    Tailwind v4 프리셋 — 토큰을 bg-surface, text-fg-3 … 로
 src/components/*.tsx    React 컴포넌트 (모양의 API)
+src/format.ts           시각·숫자·크기·걸린 시간 쓰는 법 (formatRelative …)
 src/icons.tsx           선 아이콘 88개 (의존성 없음)
 gallery/                살아 있는 목록 — npm run dev
 scripts/                check-contrast(토큰 대비) · count-handmade(앱의 손수 만든 UI 세기)
@@ -40,6 +43,7 @@ scripts/                check-contrast(토큰 대비) · count-handmade(앱의 �
 | 의미 | `success` `warning` `danger` `info` (+ `-soft` `-line`), `--ds-on-danger` | 끝남 · 입력 필요/주의 · 실패/지우기 · 알림. 위험 버튼 글자는 on-danger |
 | 범주 | `--ds-cat-1..6` | 뜻 없는 구분(에이전트·라벨·차트 계열). 의미 색을 대신하지 않는다. 글자로 써도 4.5:1 |
 | 덮개 | `--ds-overlay` · `--ds-overlay-soft` | 대화상자 뒤 · 서랍 뒤(뒤 화면이 보이게) |
+| 터미널 | `--ds-terminal-bg` `-fg` `-muted` | 명령 출력·로그 칸(`CodeBlock tone="terminal"`) — 라이트·다크 모두 어두운 바탕 |
 | 층 | `--ds-z-sticky 20` `-dropdown 30` `-drawer 40` `-dialog 50` `-toast 60` `-top 70` | 숫자를 직접 쓰지 않는다. 네이티브 `<dialog>` 는 맨 위 층이라 따로 필요 없다 |
 | 간격 | `--ds-space-1..10` (4px 단위) | |
 | 모서리 | `xs 4` `sm 6` `md 10` `lg 14` `pill` | 배지 xs·버튼 sm·카드 md·대화상자 lg |
@@ -74,6 +78,14 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | `Menu` · `Combobox` | 펼침 메뉴(트리거는 `<Button>` 을 그대로, ↑↓ Home End Esc), 찾아 고르기(↑↓ Enter Esc, `aria-activedescendant`, `id`·`label`) |
 | `AppShell` · `Sidebar` · `NavSection` · `NavItem` | 왼쪽 메뉴 + 본문. `collapsed` 로 아이콘만(720px 아래는 저절로) |
 | `PageHeader` · `Page` · `DescriptionList` | 화면 제목·설명·동작, 본문 여백, 키-값 |
+| `Tooltip` · `Truncate` | 말풍선(올리기·초점, Esc, 대화상자 위층) — 보충 설명만. Truncate 는 길면 말줄임하고 **잘렸을 때만** 전체를 말풍선으로(`lines` 여러 줄) |
+| `Time` · `format*` | `<time>` + 상대 시각(30초마다 함께 갱신) + 말풍선 전체 시각. `formatRelative` `formatDate` `formatTime` `formatDateTime` `formatNumber` `formatPercent` `formatBytes` `formatDuration` |
+| `CodeBlock` · `InlineCode` · `CopyButton` · `CopyValue` | 코드·로그 칸(`title`, 복사, `wrap`, `maxHeight`, `tone="terminal"`, `placeholder`), 글 사이 코드, 복사(1.5초 「복사했습니다」 + 읽어 주기), 경로·id(말줄임 + 복사) |
+| `Disclosure` | 접고 펴는 칸 — `<details>` 대신(aria-expanded·region), `meta` 개수, `variant="plain"` |
+| `FileDrop` | 파일 받기 — 끌어다 놓기 + 「파일 고르기」(키보드), `accept` 로 거르고 뺀 개수를 알린다, `compact` |
+| `ResizeHandle` · `useStoredSize` | 두 칸 사이 경계 — 끌기, Tab + ←/→·Home·End, 두 번 누르기·Enter 로 기본값. 너비는 이 컴퓨터에 기억 |
+| `Shortcut` · `useHotkey` · `formatShortcut` | 단축키 표시(맥 ⌘ / 그 밖 Ctrl), 등록(입력 중·한글 조합 중에는 무시) |
+| `ConfirmProvider` · `useConfirm` · `ConfirmDialog` | 위험한 동작 확인 — 질문 제목, 동사 버튼, 기본 초점 「취소」, `requireText`, `onConfirm` 처리 중 잠금·오류 표시 |
 
 ## 고르는 법
 
@@ -95,6 +107,14 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | 목록 자리 「아직 … 없습니다」 | `EmptyState inline` | 회색 `<span>` |
 | 줄 안에서 값만 바꾸는 셀렉트(모델·effort) | `Select size="xs" variant="ghost"` | 손수 `<select className=…>` |
 | 「고르면 바로 하는」 셀렉트(세션 앉히기) | `Select value="" placeholder="…"` + onChange 에서 동작 | 손수 `<select>` |
+| 아이콘 버튼 이름·못 누르는 이유·단축키 | `Tooltip` (아이콘 버튼은 `IconButton label` 로 충분) | 네이티브 `title=` |
+| 칸보다 길 수 있는 이름·경로 | `Truncate` · 경로·id 는 `CopyValue` | `truncate` + `title=` |
+| 목록·카드의 시각 | `<Time value={iso} />` | `toLocaleString`, 화면마다 「분 전」 계산 |
+| 코드·명령 출력·로그 | `CodeBlock` (출력이면 `tone="terminal"`) | `<pre className="… font-mono …">` |
+| 대부분은 안 봐도 되는 자세한 내용 | `Disclosure` | `<details>`, 손수 펼치기 버튼 |
+| 되돌릴 수 없는 동작 | `useConfirm({ tone: 'danger' })` | `window.confirm`, 손수 확인 창 |
+| 파일 첨부 | `FileDrop` | 손수 `onDragOver`·`onDrop` |
+| 단축키 | `useHotkey` + 버튼 말풍선에 `Shortcut` | `window.addEventListener('keydown')` |
 
 앱에 손수 만든 것이 얼마나 남았는지는 `npm run count:handmade -- <앱 src 폴더> [--list]` 로 센다.
 

@@ -41,6 +41,11 @@ const PAIRS = [
   ...['text', 'text-2', 'text-3', 'accent', 'success', 'warning', 'danger', 'info'].flatMap((f) => BGS.map((b) => [f, b, TEXT])),
   ...['1', '2', '3', '4', '5', '6'].flatMap((n) => BGS.map((b) => [`cat-${n}`, b, TEXT])),
   ['accent', 'accent-soft', TEXT],
+  // 말풍선(글자색·바탕을 뒤집어 씀) · 터미널 코드 칸
+  ['surface', 'text', TEXT],
+  ['terminal-fg', 'terminal-bg', TEXT],
+  ['terminal-muted', 'terminal-bg', TEXT],
+  ['control-line', 'surface', 3],
   ['success', 'success-soft', TEXT],
   ['warning', 'warning-soft', TEXT],
   ['danger', 'danger-soft', TEXT],

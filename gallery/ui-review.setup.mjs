@@ -24,6 +24,7 @@ export async function steps(page, { origin, check }) {
     ['메뉴 연 뒤', /^메뉴$/],
     ['대화상자 연 뒤', /대화상자 열기/],
     ['서랍 연 뒤', /서랍 열기/],
+    ['확인 창 연 뒤', /^모두 지우기$/],
   ]) {
     const trigger = page.getByRole('button', { name: label }).first();
     if (!(await trigger.count())) continue;
