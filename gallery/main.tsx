@@ -6,8 +6,9 @@ import '../src/css/styles.css';
 import {
   Alert, AppShell, Badge, Button, Card, CardHeader, Checkbox, Chip, Combobox, DescriptionList, Dialog, Dot, EmptyState, Icon, ICON_NAMES, IconButton, Input, Kbd, Label,
   List, ListItem, Menu, NavItem, NavSection, Page, PageHeader, Panel, Progress, Range, Segmented, Select, Sidebar, Skeleton, Spinner, Stat, Switch, Table, Tabs, Textarea,
-  ToastProvider, applyTheme, tabPanelProps, useToast, type IconName, type ThemeMode,
+  ConfirmProvider, ToastProvider, applyTheme, tabPanelProps, useToast, type IconName, type ThemeMode,
 } from '../src';
+import { HelpSection, PatternsSection } from './extra';
 
 const SECTIONS: Array<[id: string, title: string, icon: IconName]> = [
   ['tokens', '토큰', 'grid'],
@@ -20,6 +21,8 @@ const SECTIONS: Array<[id: string, title: string, icon: IconName]> = [
   ['cards', '카드 · 빈 상태', 'layers'],
   ['feedback', '피드백', 'bell'],
   ['overlays', '대화상자 · 서랍 · 메뉴', 'maximize'],
+  ['help', '말풍선 · 시각 · 코드', 'info'],
+  ['patterns', '패턴 — 화면 틀', 'workflow'],
   ['icons', '아이콘', 'sparkles'],
 ];
 
@@ -28,7 +31,7 @@ function Usage({ when, props }: { when: ReactNode; props: string }) {
   return (
     <div className="ds-stack" style={{ ['--ds-gap' as string]: '2px', marginBottom: 16 }}>
       <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{when}</span>
-      <code style={{ alignSelf: 'flex-start', fontSize: 11 }}>{props}</code>
+      <code style={{ alignSelf: 'flex-start', fontSize: 11, maxWidth: '100%', overflowWrap: 'anywhere' }}>{props}</code>
     </div>
   );
 }
@@ -394,6 +397,10 @@ function Gallery() {
           </div>
         </Panel>
 
+        <HelpSection />
+
+        <PatternsSection />
+
         <Panel title="아이콘" id="icons" description={`${ICON_NAMES.length}개`}>
           <div className="ds-grid" style={{ ['--ds-min' as string]: '120px' }}>
             {ICON_NAMES.map((n) => (
@@ -427,7 +434,9 @@ function Gallery() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ToastProvider>
-      <Gallery />
+      <ConfirmProvider>
+        <Gallery />
+      </ConfirmProvider>
     </ToastProvider>
   </StrictMode>,
 );

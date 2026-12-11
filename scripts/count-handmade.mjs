@@ -39,6 +39,15 @@ const RULES = [
   ['z-index', '임의 z-index (z-[n]) → --ds-z-*', /\bz-\[\d+\]/g, () => true],
   ['font-size', '임의 글자 크기 (text-[…rem|px]) → 글자 토큰', /\btext-\[[\d.]+(rem|px)\]/g, () => true],
   ['raw-color', '직접 색값 (#hex·rgba) → 토큰', /(#[0-9a-fA-F]{6}\b|rgba?\(\d)/g, () => true],
+  // UX.md — 같은 일은 같은 모양
+  // HTML 태그(소문자)의 title 만 — Dialog·ListItem·Panel 의 title prop 은 제목이라 빼고, IconButton 은 label 이 말풍선
+  ['title-tooltip', '네이티브 title= 말풍선 → <Tooltip>·<Truncate>', /<[a-z][a-z0-9]*\b/g, (t) => /\stitle=[{"]/.test(t)],
+  ['pre-block', '손수 <pre> 코드 칸 → <CodeBlock>', /<pre\b/g, () => true],
+  ['clipboard', '직접 클립보드 → <CopyButton>·copyText', /navigator\.clipboard/g, () => true],
+  ['date-format', '직접 날짜·시각 포맷 → <Time>·formatRelative', /toLocale(Date|Time)?String\(|Intl\.(DateTimeFormat|RelativeTimeFormat)/g, () => true],
+  ['details', '<details> 접기 → <Disclosure>', /<details\b/g, () => true],
+  ['keydown', '직접 단축키 등록 → useHotkey', /addEventListener\(['"]keydown/g, () => true],
+  ['window-confirm', 'window.confirm → useConfirm', /\bwindow\.confirm\(|(?<![.\w])confirm\(['"`]/g, () => true],
 ];
 
 const counts = Object.fromEntries(RULES.map(([k]) => [k, []]));
