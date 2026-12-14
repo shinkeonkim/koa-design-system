@@ -130,3 +130,9 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 - Table 의 누를 수 있는 줄은 Tab 으로 가고 Enter·Space 로 열린다. 고른 줄은 `aria-current`.
 - 위험 Alert 는 `role=alert`, 나머지는 `role=status`. 위험 Toast 는 assertive, 나머지는 polite 영역.
 - 점검: `npm run check:contrast` · 갤러리 화면 점검(README) 모두 0건이 기준.
+
+## 게이밍 서브 레이어 (`gaming.css`)
+
+- 선택 엔트리: `@import '@kokoa/koa-design-system/gaming.css';` (`styles.css` 뒤에 불러온다).
+- `--ds-*` 기본 토큰 위에 아케이드 다크 글래스 토큰(`--gd-*`)과 `.gd-*` 프리미티브(`.gd-deck`, `.gd-chip`, `.gd-track-row`, `.gd-level-pill`, `.gd-eq`, `.gd-hud-pill`, `dialog.gd-stage-modal`, `.gd-stat-strip`, `.gd-progress`, `.gd-action-btn`, `.gd-keycap`, `.gd-tabs`, `.gd-section`, `.gd-bind-key`, `.gd-console-footer`)를 제공한다.
+- 라이트·다크 테마 모두에서 HUD/오버레이 대비를 유지하며, 애니메이션은 `transform`만 쓰고 `prefers-reduced-motion: reduce`를 따른다.

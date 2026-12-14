@@ -13,7 +13,7 @@ const exports = {
   '.': { types: './types/index.d.ts', default: './index.js' },
   './format': { types: './types/format.d.ts', default: './format.js' },
 };
-for (const name of ['styles', 'tokens', 'tailwind', 'components']) {
+for (const name of ['styles', 'tokens', 'tailwind', 'components', 'gaming']) {
   exports[`./${name}.css`] = `./css/${name}.css`;
 }
 

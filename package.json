@@ -8,7 +8,9 @@
     ".": "./src/index.ts",
     "./styles.css": "./src/css/styles.css",
     "./tailwind.css": "./src/css/tailwind.css",
-    "./tokens.css": "./src/css/tokens.css"
+    "./tokens.css": "./src/css/tokens.css",
+    "./components.css": "./src/css/components.css",
+    "./gaming.css": "./src/css/gaming.css"
   },
   "files": [
     "src",

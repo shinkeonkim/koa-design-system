@@ -14,6 +14,9 @@ npm install @kokoa/koa-design-system
 @import 'tailwindcss';
 @import '@kokoa/koa-design-system/tailwind.css';
 @import '@kokoa/koa-design-system/styles.css';
+
+/* 게임/아케이드 서브 레이어(선택) */
+@import '@kokoa/koa-design-system/gaming.css';
 ```
 
 ```tsx

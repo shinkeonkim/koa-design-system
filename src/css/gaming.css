@@ -1,0 +1,909 @@
+/*
+ * koa-design-system — Gaming Sub-Design System Tokens (--gd-*)
+ * Base design system(@kokoa/koa-design-system --ds-*) 위에 얹어 쓰는 아케이드/게이밍 전용 토큰 계층.
+ * 라이트·다크 테마 모두에서 일관된 다크 글래스 아케이드 덱/오버레이 대비를 보장한다.
+ */
+:root {
+  /* Gaming dark-glass surfaces (라이트 페이지에서도 선명한 아케이드 덱 대비 유지) */
+  --gd-bg-deck: rgba(12, 14, 28, 0.92);
+  --gd-bg-deck-sub: rgba(19, 23, 44, 0.88);
+  --gd-bg-row: rgba(255, 255, 255, 0.035);
+  --gd-bg-row-hover: rgba(255, 255, 255, 0.075);
+  --gd-bg-row-active: rgba(255, 255, 255, 0.11);
+  --gd-bg-field: rgba(9, 11, 24, 0.78);
+  --gd-bg-stage: rgba(9, 11, 24, 0.94);
+
+  /* Gaming typography colors */
+  --gd-text: #f8fafc;
+  --gd-text-2: #cbd5e1;
+  --gd-text-muted: #94a3b8;
+
+  /* Borders & glows */
+  --gd-border: rgba(148, 163, 184, 0.18);
+  --gd-border-strong: rgba(148, 163, 184, 0.34);
+  --gd-accent: var(--ds-accent, #6366f1);
+  --gd-accent-2: #38bdf8;
+  --gd-danger: #f43f5e;
+  --gd-warning: #f59e0b;
+  --gd-success: #10b981;
+
+  /* Difficulty / telemetry palette */
+  --gd-diff-normal: #34d399;
+  --gd-diff-hard: #fbbf24;
+  --gd-diff-expert: #fb7185;
+
+  /* Geometry & shadows */
+  --gd-radius-deck: 16px;
+  --gd-radius-plate: 11px;
+  --gd-radius-chip: 8px;
+  --gd-shadow-deck: 0 18px 44px rgba(5, 8, 22, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --gd-shadow-modal: 0 28px 72px rgba(2, 4, 14, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --gd-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --gd-bg-deck: rgba(10, 12, 24, 0.9);
+  --gd-bg-deck-sub: rgba(17, 20, 38, 0.88);
+  --gd-shadow-deck: 0 20px 48px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+
+/*
+ * koa-design-system — Gaming Sub-Design System Components (.gd-*)
+ * 재사용 가능한 아케이드 덱, 트랙 선택 플레이트, 칩, HUD 버튼, 스테이지 일시정지 모달 프리미티브.
+ */
+
+/* ── 1. Arcade Glass Deck (.gd-deck) ───────────────────────── */
+.gd-deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--gd-radius-deck);
+  background:
+    radial-gradient(120% 55% at 100% 0%, color-mix(in srgb, var(--gd-accent) 14%, transparent), transparent 62%),
+    var(--gd-bg-deck);
+  border: 1px solid var(--gd-border);
+  box-shadow: var(--gd-shadow-deck);
+  color: var(--gd-text);
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.gd-deck::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gd-accent), var(--gd-accent-2) 65%, transparent);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 2;
+}
+.gd-deck__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  flex: none;
+}
+.gd-deck__title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gd-deck__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0e7ff;
+  background: color-mix(in srgb, var(--gd-accent) 32%, rgba(15, 23, 42, 0.7));
+  border: 1px solid color-mix(in srgb, var(--gd-accent) 52%, transparent);
+}
+.gd-deck__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--gd-text);
+}
+.gd-deck__counter {
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gd-text-2);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  white-space: nowrap;
+}
+.gd-deck__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 11px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--gd-bg-deck-sub);
+  flex: none;
+}
+
+/* Dark-glass form controls inside .gd-deck */
+.gd-deck .ds-input,
+.gd-deck .ds-select {
+  background-color: var(--gd-bg-field);
+  border-color: var(--gd-border);
+  color: var(--gd-text);
+  font-size: 13px;
+}
+.gd-deck .ds-input::placeholder {
+  color: var(--gd-text-muted);
+}
+.gd-deck .ds-input:focus,
+.gd-deck .ds-select:focus {
+  border-color: var(--gd-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gd-accent) 26%, transparent);
+}
+.gd-deck .ds-select option,
+.gd-deck .ds-select optgroup {
+  background: #0f1326;
+  color: #f8fafc;
+}
+.gd-deck .ds-btn--ghost {
+  color: var(--gd-text-2);
+}
+.gd-deck .ds-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+.gd-deck .ds-seg {
+  background: rgba(6, 8, 20, 0.72);
+  border-color: var(--gd-border);
+}
+.gd-deck .ds-seg__item {
+  color: var(--gd-text-2);
+}
+.gd-deck .ds-seg__item[aria-checked="true"],
+.gd-deck .ds-seg__item[aria-pressed="true"] {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--gd-accent) 82%, #1e1b4b),
+    color-mix(in srgb, var(--gd-accent-2) 72%, #0f172a)
+  );
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.gd-deck .ds-empty,
+.gd-deck .ds-empty__title {
+  color: var(--gd-text);
+}
+.gd-deck .ds-empty__desc {
+  color: var(--gd-text-muted);
+}
+.gd-deck .ds-badge {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.36);
+}
+.gd-deck .ds-label,
+.gd-deck .ds-field__label,
+.gd-deck .ds-range__label,
+.gd-deck .ds-switch__label {
+  color: #f1f5f9;
+  font-weight: 700;
+}
+.gd-deck .ds-muted,
+.gd-deck .ds-field__hint,
+.gd-deck .ds-range__hint {
+  color: #94a3b8;
+}
+.gd-deck .ds-range__value {
+  color: #e0e7ff;
+  font-family: var(--ds-font-mono);
+  font-weight: 800;
+}
+.gd-deck input[type="range"] {
+  accent-color: var(--gd-accent);
+}
+.gd-deck .ds-switch {
+  color: var(--gd-text-2);
+}
+.gd-deck .ds-switch__track {
+  background: rgba(148, 163, 184, 0.26);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+}
+.gd-deck .ds-switch input:checked + .ds-switch__track {
+  background: linear-gradient(120deg, var(--gd-accent), var(--gd-accent-2));
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.gd-deck .ds-btn--secondary {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(148, 163, 184, 0.26);
+  color: #f8fafc;
+}
+.gd-deck .ds-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.gd-deck .ds-btn--soft {
+  background: color-mix(in srgb, var(--gd-accent) 26%, rgba(15, 23, 42, 0.85));
+  border: 1px solid color-mix(in srgb, var(--gd-accent) 55%, rgba(255, 255, 255, 0.22));
+  color: #f8fafc;
+}
+.gd-deck .ds-btn--soft:hover {
+  background: color-mix(in srgb, var(--gd-accent) 38%, rgba(15, 23, 42, 0.9));
+  border-color: rgba(255, 255, 255, 0.42);
+}
+.gd-deck .ds-btn--primary {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--gd-accent) 84%, #1e1b4b),
+    color-mix(in srgb, var(--gd-accent-2) 74%, #0f172a)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--gd-accent) 38%, transparent);
+}
+.gd-deck .ds-btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+/* ── 6. Gaming Console Sections & Mechanical Keybind Caps ─── */
+.gd-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(8, 10, 24, 0.56);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gd-tabs::-webkit-scrollbar {
+  display: none;
+}
+.gd-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+.gd-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.gd-section__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.gd-section__sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--gd-text-muted);
+}
+
+.gd-bind-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(9, 11, 24, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+.gd-bind-mode {
+  min-width: 40px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  text-align: center;
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #e0e7ff;
+  background: color-mix(in srgb, var(--gd-accent) 28%, rgba(15, 23, 42, 0.8));
+  border: 1px solid color-mix(in srgb, var(--gd-accent) 46%, transparent);
+}
+.gd-bind-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  flex: 1;
+}
+.gd-bind-key {
+  position: relative;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--lane, var(--gd-accent)) 45%, rgba(255, 255, 255, 0.18));
+  background: rgba(15, 20, 40, 0.88);
+  color: #f8fafc;
+  font-family: var(--ds-font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -3px 0 color-mix(in srgb, var(--lane, var(--gd-accent)) 60%, rgba(0, 0, 0, 0.5)),
+    0 3px 10px rgba(0, 0, 0, 0.32);
+  transition: transform 0.12s var(--gd-ease-snap), border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.gd-bind-key:hover {
+  transform: translateY(-1px);
+  border-color: var(--lane, var(--gd-accent));
+  box-shadow:
+    inset 0 -3px 0 var(--lane, var(--gd-accent)),
+    0 6px 16px color-mix(in srgb, var(--lane, var(--gd-accent)) 32%, transparent);
+}
+.gd-bind-key--listening {
+  background: linear-gradient(135deg, var(--gd-accent), var(--gd-accent-2));
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gd-accent) 42%, transparent);
+}
+.gd-bind-key:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.gd-console-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(8, 10, 24, 0.64);
+}
+
+/* ── 2. Tactical Filter Chips (.gd-chip) ───────────────────── */
+.gd-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--gd-radius-chip);
+  border: 1px solid var(--gd-border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--gd-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.14s var(--gd-ease-snap),
+    border-color 0.14s var(--gd-ease-snap),
+    color 0.14s var(--gd-ease-snap),
+    transform 0.14s var(--gd-ease-snap),
+    box-shadow 0.14s var(--gd-ease-snap);
+}
+.gd-chip:hover {
+  border-color: color-mix(in srgb, var(--gd-accent) 62%, rgba(255, 255, 255, 0.3));
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+.gd-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gd-accent) 90%, #1e1b4b), color-mix(in srgb, var(--gd-accent-2) 78%, var(--gd-accent)));
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--gd-accent) 40%, transparent);
+}
+.gd-chip:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+/* ── 3. Arcade Track List & Track Plates (.gd-track-row) ───── */
+.gd-track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gd-track-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px 8px 10px;
+  border-radius: var(--gd-radius-plate);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  background: var(--gd-bg-row);
+  color: var(--gd-text);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.16s var(--gd-ease-snap),
+    background 0.16s var(--gd-ease-snap),
+    border-color 0.16s var(--gd-ease-snap),
+    box-shadow 0.16s var(--gd-ease-snap);
+}
+.gd-track-row::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--song, var(--gd-accent)), var(--song-2, var(--gd-accent-2)));
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.gd-track-row:hover {
+  background: var(--gd-bg-row-hover);
+  border-color: color-mix(in srgb, var(--song, var(--gd-accent)) 45%, rgba(255, 255, 255, 0.16));
+  transform: translateX(3px);
+}
+.gd-track-row:hover::after {
+  opacity: 0.72;
+}
+.gd-track-row[aria-current="true"] {
+  background:
+    linear-gradient(
+      95deg,
+      color-mix(in srgb, var(--song, var(--gd-accent)) 28%, rgba(15, 23, 42, 0.85)) 0%,
+      color-mix(in srgb, var(--song-2, var(--gd-accent-2)) 14%, rgba(15, 23, 42, 0.88)) 58%,
+      rgba(15, 23, 42, 0.88) 100%
+    );
+  border-color: color-mix(in srgb, var(--song, var(--gd-accent)) 74%, rgba(255, 255, 255, 0.32));
+  box-shadow:
+    0 6px 20px color-mix(in srgb, var(--song, var(--gd-accent)) 26%, rgba(0, 0, 0, 0.4)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transform: translateX(4px);
+}
+.gd-track-row[aria-current="true"]::after {
+  opacity: 1;
+  width: 4px;
+}
+.gd-track-row:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.gd-track-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.gd-track-row__title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.gd-track-row__title {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+.gd-track-row[aria-current="true"] .gd-track-row__title {
+  color: #ffffff;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--song, var(--gd-accent)) 60%, transparent);
+}
+.gd-track-row__tag {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: #f8fafc;
+  background: color-mix(in srgb, var(--song, var(--gd-accent)) 42%, rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.gd-track-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--gd-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gd-track-row__bpm {
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gd-text-2);
+}
+.gd-track-row__trail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Compact arcade difficulty pills */
+.gd-levels {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.gd-level-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: var(--ds-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+.gd-level-pill--normal {
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.28);
+  background: rgba(16, 185, 129, 0.12);
+}
+.gd-level-pill--hard {
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(245, 158, 11, 0.13);
+}
+.gd-level-pill--expert {
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.34);
+  background: rgba(244, 63, 94, 0.15);
+}
+.gd-level-pill--active {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.38);
+  filter: brightness(1.16);
+}
+
+/* Mini active equalizer */
+.gd-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  width: 11px;
+  flex: none;
+}
+.gd-eq span {
+  flex: 1;
+  border-radius: 1.5px;
+  background: var(--song, var(--gd-accent-2));
+  height: 11px;
+  transform-origin: bottom;
+  animation: gdEqBounce 0.78s ease-in-out infinite alternate;
+}
+.gd-eq span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.gd-eq span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes gdEqBounce {
+  0% {
+    transform: scaleY(0.28);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ── 4. In-Game Translucent HUD Pill (.gd-hud-pill) ────────── */
+.gd-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 12, 26, 0.72);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    transform 0.12s ease;
+}
+.gd-hud-pill:hover {
+  background: rgba(20, 24, 48, 0.88);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+.gd-hud-pill:active {
+  transform: scale(0.97);
+}
+.gd-hud-pill:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+/* ── 5. Arcade Stage Modal (.gd-stage-modal — 일시정지 등) ─── */
+dialog.gd-stage-modal {
+  position: fixed;
+  margin: auto;
+  width: min(460px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--gd-accent) 48%, rgba(255, 255, 255, 0.2));
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 70% at 10% 0%, color-mix(in srgb, var(--gd-accent) 26%, transparent), transparent 60%),
+    radial-gradient(100% 70% at 95% 100%, color-mix(in srgb, var(--gd-accent-2) 18%, transparent), transparent 55%),
+    var(--gd-bg-stage);
+  color: var(--gd-text);
+  box-shadow: var(--gd-shadow-modal);
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+dialog.gd-stage-modal::backdrop {
+  background: rgba(4, 6, 16, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.gd-stage-modal__bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gd-accent), var(--gd-accent-2));
+}
+.gd-stage-modal__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px 22px;
+}
+.gd-stage-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gd-stage-modal__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gd-stage-modal__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--ds-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0e7ff;
+  background: color-mix(in srgb, var(--gd-accent) 36%, rgba(15, 23, 42, 0.72));
+  border: 1px solid color-mix(in srgb, var(--gd-accent) 62%, rgba(255, 255, 255, 0.2));
+}
+.gd-stage-modal__status--warn {
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(251, 191, 36, 0.56);
+}
+.gd-stage-modal__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gd-stage-modal__sub {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gd-text-2);
+}
+.gd-stage-modal__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gd-text-muted);
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Live telemetry strip inside stage modal */
+.gd-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.gd-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+.gd-stat-cell__k {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gd-text-muted);
+}
+.gd-stat-cell__v {
+  font-family: var(--ds-font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.gd-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gd-progress__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gd-text-2);
+}
+.gd-progress__track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.gd-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gd-accent), var(--gd-accent-2));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gd-accent) 60%, transparent);
+  transition: width 0.2s ease;
+}
+
+/* Arcade command action buttons (.gd-action-btn) */
+.gd-stage-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gd-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.12s var(--gd-ease-snap),
+    background 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+.gd-action-btn__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.gd-action-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.36);
+  transform: translateY(-1px);
+}
+.gd-action-btn:active {
+  transform: translateY(0);
+}
+.gd-action-btn--primary {
+  background: linear-gradient(110deg, var(--gd-accent), var(--gd-accent-2));
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--gd-accent) 44%, transparent);
+}
+.gd-action-btn--primary:hover {
+  filter: brightness(1.08);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.gd-action-btn--danger {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.32);
+  color: #fda4af;
+}
+.gd-action-btn--danger:hover {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #ffffff;
+}
+.gd-action-btn:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+.gd-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(248, 250, 252, 0.92);
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 480px) {
+  .gd-level-pill {
+    min-width: 27px;
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+  .gd-track-row {
+    gap: 8px;
+    padding: 8px 9px 8px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-eq span {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+  .gd-track-row,
+  .gd-chip,
+  .gd-action-btn {
+    transition: none;
+  }
+}
