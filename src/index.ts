@@ -1,4 +1,4 @@
-// my-design-system — 공개 API. 스타일은 'my-design-system/styles.css' 를 따로 불러온다.
+// koa-design-system — 공개 API. 스타일은 '@kokoa/koa-design-system/styles.css' 를 따로 불러온다.
 export { Icon, ICON_NAMES, type IconName, type IconProps } from './icons';
 export { cx } from './components/cx';
 export { Button, IconButton, type ButtonProps, type ButtonVariant, type ButtonSize, type ButtonTone, type IconButtonProps } from './components/Button';

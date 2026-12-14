@@ -1,29 +1,38 @@
-# my-design-system
+# koa-design-system
 
 개인 프로젝트용 디자인 시스템 — 토큰 · 기본 스타일 · React 컴포넌트 · Tailwind v4 프리셋 · 아이콘.
 규칙과 토큰 표는 [DESIGN.md](DESIGN.md).
 
 ## 쓰기
 
-```jsonc
-// package.json — 같은 폴더 이웃 저장소로 링크
-"dependencies": { "my-design-system": "file:../my-design-system" }
+```bash
+npm install @kokoa/koa-design-system
 ```
 
 ```css
 /* Tailwind v4 */
 @import 'tailwindcss';
-@import 'my-design-system/tailwind.css';
-@import 'my-design-system/styles.css';
-@source '../node_modules/my-design-system/src';
+@import '@kokoa/koa-design-system/tailwind.css';
+@import '@kokoa/koa-design-system/styles.css';
 ```
 
 ```tsx
-import { Button, Panel, ToastProvider, applyTheme } from 'my-design-system';
+import { Button, Panel, ToastProvider, applyTheme } from '@kokoa/koa-design-system';
 applyTheme('system'); // 'light' | 'dark'
 ```
 
-Vite 에서는 링크된 패키지가 자기 React 를 따로 들고 오지 않도록 `resolve.dedupe: ['react', 'react-dom']` 를 둔다.
+## 배포용 패키지 생성
+
+```bash
+npm run build:package
+npm pack ./dist-package
+```
+
+패키지 이름은 `@kokoa/koa-design-system`이다. 로컬 설치 검증에는 생성한 tarball을 사용한다. React 컴포넌트는 패키지 루트에서, 서버에서 사용하는 포맷 함수는 `/format`에서 가져온다.
+
+기존 앱의 전역 스타일을 유지하려면 `/tokens.css`와 `/components.css`를 가져온다. `/styles.css`는 전역 기본 스타일을 포함한다. 다크 테마 토큰의 기준은 `data-theme` 속성이다.
+
+배포 디렉터리는 npmjs.org 공개 패키지 설정을 포함한다.
 
 ## 개발
 

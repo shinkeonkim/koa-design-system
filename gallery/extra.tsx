@@ -56,7 +56,7 @@ export function HelpSection() {
         </Card>
         <Card padded style={{ maxWidth: 260 }}>
           <span className="ds-label">경로·id — CopyValue</span>
-          <CopyValue value="/Users/koa/004-Projects/0000-my-ai/my-design-system/.claude/worktrees/ux-system" display="~/…/my-design-system/.claude/worktrees/ux-system" />
+          <CopyValue value="~/projects/koa-design-system" display="~/projects/koa-design-system" />
           <CopyValue value="cd5033dc1149aa31d8f0cd2ad012f5ffe673f4bc" display="cd5033d" />
         </Card>
       </div>

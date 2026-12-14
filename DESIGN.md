@@ -1,4 +1,4 @@
-# DESIGN.md — my-design-system
+# DESIGN.md — koa-design-system
 
 개인 프로젝트용 디자인 시스템입니다. oh-my-webtoon 의 **토큰 → 기본 → 컴포넌트** 층 구조·규칙과
 oh-my-blog 의 **Tailwind v4 `@theme`·모노 대문자 마이크로 라벨·인디고 강조**를 합쳐 새로 만들었습니다.
