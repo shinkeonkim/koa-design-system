@@ -31,7 +31,7 @@ DESIGN.md 가 **무엇으로 그리는지**(토큰·컴포넌트)를 정한다�
 - 이모지는 상태 표시에 쓰지 않는다 — `Icon` + 글자.
 - 모르는 값은 「-」 하나로 쓴다(`format*` 의 fallback). 「null」 「undefined」 「NaN」 이 화면에 나오면 버그다.
 
-## 3. 숫자와 시각 — `my-design-system` 의 `format*`
+## 3. 숫자와 시각 — `koa-design-system` 의 `format*`
 
 | 무엇 | 쓴다 | 보이는 모양 |
 |---|---|---|

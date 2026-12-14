@@ -28,7 +28,7 @@ jobs:
           platforms: linux/amd64 # 홈랩 노드 5대 모두 amd64
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
-            ghcr.io/shinkeonkim/my-design-system-gallery:${{ github.sha }}
-            ghcr.io/shinkeonkim/my-design-system-gallery:latest
+            ghcr.io/shinkeonkim/koa-design-system-gallery:${{ github.sha }}
+            ghcr.io/shinkeonkim/koa-design-system-gallery:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max

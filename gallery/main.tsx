@@ -117,7 +117,7 @@ function Gallery() {
     <AppShell
       sidebar={
         <Sidebar
-          brand={<><Icon name="layers" /> <span className="ds-sidebar__brand-text">my-design-system</span></>}
+          brand={<><Icon name="layers" /> <span className="ds-sidebar__brand-text">koa-design-system</span></>}
           footer={<Segmented size="xs" block label="테마" value={theme} onChange={(v) => (setTheme(v), applyTheme(v))} options={[{ value: 'system', label: '시스템' }, { value: 'light', label: '라이트' }, { value: 'dark', label: '다크' }]} />}
         >
           <NavSection title="컴포넌트">
@@ -130,7 +130,7 @@ function Gallery() {
         </Sidebar>
       }
     >
-      <PageHeader eyebrow="v0.2" title="my-design-system" description="토큰 → 기본 → 컴포넌트. 화면은 컴포넌트를 조합해서만 만든다." actions={<><Button icon="external-link" variant="ghost">DESIGN.md</Button><Button variant="primary" icon="plus">새 컴포넌트</Button></>} />
+      <PageHeader title="koa-design-system" description="토큰 → 기본 → 컴포넌트. 화면은 컴포넌트를 조합해서만 만든다." actions={<><Button icon="external-link" variant="ghost">DESIGN.md</Button><Button variant="primary" icon="plus">새 컴포넌트</Button></>} />
       <Page>
         <Panel title="토큰" description="색은 이 이름으로만 쓴다 · 대비는 npm run check:contrast" id="tokens">
           <div className="ds-stack">
@@ -249,7 +249,7 @@ function Gallery() {
             <Select label="모델" hint="새 세션 기본값" value={sel} onChange={setSel} options={[{ value: 'opus', label: 'Opus' }, { value: 'sonnet', label: 'Sonnet' }, { value: 'haiku', label: 'Haiku' }]} />
             <div className="ds-field">
               <label className="ds-field__label" htmlFor="g-combo">찾아 고르기</label>
-              <Combobox id="g-combo" value={combo} onChange={setCombo} placeholder="레포 고르기" options={['my-draco', 'my-design-system', 'oh-my-blog', 'oh-my-webtoon'].map((r) => ({ value: r, label: r, hint: `~/004-Projects/${r}` }))} />
+              <Combobox id="g-combo" value={combo} onChange={setCombo} placeholder="레포 고르기" options={['my-draco', 'koa-design-system', 'oh-my-blog', 'oh-my-webtoon'].map((r) => ({ value: r, label: r, hint: `~/004-Projects/${r}` }))} />
             </div>
             <Textarea label="작업 지시" placeholder="⌘↵ 보내기" maxRows={6} />
           </div>
