@@ -19,6 +19,8 @@ export type TooltipProps = {
 type Pos = { top: number; left: number; side: 'top' | 'bottom' };
 const GAP = 6;
 const EDGE = 8;
+/** 안쪽 말풍선이 이미 가져간 이벤트 — 겹쳐 있으면 네이티브 title 처럼 가장 안쪽 하나만 띄운다 */
+const claimed = new WeakSet<Event>();
 
 /**
  * 말풍선 — 올리거나 초점이 가면 보이고, Esc·떠나기·스크롤로 사라진다.
@@ -29,21 +31,24 @@ export function Tooltip({ content, children, side = 'top', delay = 400, when, de
   const anchor = useRef<HTMLElement | null>(null);
   const tip = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
+  /** 누르거나 Esc 로 닫은 뒤에는 포인터가 떠났다 다시 올 때까지 띄우지 않는다 */
+  const muted = useRef(false);
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<Pos | null>(null);
 
-  const show = useCallback(
-    (wait: number) => {
-      const el = anchor.current;
-      if (!el || content == null || content === '' || (when && !when(el))) return;
-      clearTimeout(timer.current);
-      if (wait <= 0) setOpen(true);
-      else timer.current = setTimeout(() => setOpen(true), wait);
-    },
-    [content, when],
-  );
+  const show = useCallback((wait: number) => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    if (wait <= 0) setOpen(true);
+    else
+      timer.current = setTimeout(() => {
+        timer.current = undefined;
+        setOpen(true);
+      }, wait);
+  }, []);
   const hide = useCallback(() => {
     clearTimeout(timer.current);
+    timer.current = undefined;
     setOpen(false);
     setPos(null);
   }, []);
@@ -68,7 +73,11 @@ export function Tooltip({ content, children, side = 'top', delay = 400, when, de
 
   useEffect(() => {
     if (!open) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && hide();
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      muted.current = true;
+      hide();
+    };
     // 스크롤하면 따라간다 — Tab 으로 초점이 옮겨지며 생기는 스크롤에 닫히지 않게
     const follow = () => requestAnimationFrame(place);
     window.addEventListener('keydown', esc, true);
@@ -90,6 +99,14 @@ export function Tooltip({ content, children, side = 'top', delay = 400, when, de
       (p[name] as ((e: SyntheticEvent) => void) | undefined)?.(e);
       fn(e);
     };
+  /** 이 이벤트로 내 말풍선을 띄울 차례인가 — 안쪽이 가져갔으면 내 것은 닫는다. 띄울 내용이 없으면 바깥에 넘긴다 */
+  const take = (e: SyntheticEvent) => {
+    if (claimed.has(e.nativeEvent)) return hide(), false;
+    const el = anchor.current;
+    if (!el || content == null || content === '' || (when && !when(el))) return false;
+    claimed.add(e.nativeEvent);
+    return true;
+  };
   const ref = (el: HTMLElement | null) => {
     anchor.current = el;
     const r = (children as unknown as { ref?: unknown }).ref;
@@ -105,11 +122,18 @@ export function Tooltip({ content, children, side = 'top', delay = 400, when, de
         ref,
         title: undefined,
         'aria-describedby': describedBy,
-        onMouseEnter: chain('onMouseEnter', () => show(delay)),
-        onMouseLeave: chain('onMouseLeave', hide),
-        onFocus: chain('onFocus', (e) => (e.target as HTMLElement).matches?.(':focus-visible') !== false && show(0)),
+        // enter 가 아니라 over — 안쪽 말풍선에서 바깥으로 돌아올 때도 불려야 바깥 것이 다시 뜬다
+        onMouseOver: chain('onMouseOver', (e) => take(e) && !open && !muted.current && timer.current === undefined && show(delay)),
+        onMouseLeave: chain('onMouseLeave', () => {
+          muted.current = false;
+          hide();
+        }),
+        onFocus: chain('onFocus', (e) => (e.target as HTMLElement).matches?.(':focus-visible') !== false && take(e) && show(0)),
         onBlur: chain('onBlur', hide),
-        onPointerDown: chain('onPointerDown', hide),
+        onPointerDown: chain('onPointerDown', () => {
+          muted.current = true;
+          hide();
+        }),
       })}
       {open &&
         host &&
