@@ -1258,6 +1258,17 @@
     width: min(380px, calc(100vw - 32px));
     pointer-events: none;
   }
+  /* 대화상자 위로 올릴 때(popover) — 브라우저 기본 모양(가운데·테두리·바탕)을 지운다 */
+  .ds-toast-region[popover] {
+    inset: auto 16px 16px auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+  }
   /* 위험(바로 읽음)·나머지(차례가 오면 읽음) 영역 — 모양은 하나의 쌓임 */
   .ds-toast-region__live {
     display: flex;

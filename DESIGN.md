@@ -73,12 +73,12 @@ Tailwind 이름: `bg-bg` `bg-surface` `bg-surface-2` `text-fg` `text-fg-2` `text
 | `Stat` | 대시보드 숫자 칸(누르면 거르기 — `pressed`) |
 | `Progress` · `Spinner` · `Skeleton` · `EmptyState` | 진행, 불러오는 중, 빈 상태(`compact` 카드 안 · **`inline`** 목록 자리 한 줄) |
 | `Dialog` | 네이티브 `<dialog>` — 초점 가두기·Esc·배경 누르면 닫기. 제목·설명을 aria 로 잇는다. **`side="right"`** 서랍, **`dismissible={false}`** 처리 중 닫기 막기 |
-| `ToastProvider` · `useToast` | 오른쪽 아래 알림. danger·warning 은 직접 닫을 때까지. 위험은 assertive, 나머지는 polite 영역 |
+| `ToastProvider` · `useToast` | 오른쪽 아래 알림. danger·warning 은 직접 닫을 때까지. 위험은 assertive, 나머지는 polite 영역. 대화상자가 떠 있으면 그 위에 보인다(버튼은 대화상자를 닫은 뒤 누른다) |
 | `Table` | 모노 대문자 머리, 줄 누르기(Tab·Enter·Space 로도), `currentKey`, `label`, 불러오는 중·빈 상태 |
 | `Menu` · `Combobox` | 펼침 메뉴(트리거는 `<Button>` 을 그대로, ↑↓ Home End Esc), 찾아 고르기(↑↓ Enter Esc, `aria-activedescendant`, `id`·`label`) |
 | `AppShell` · `Sidebar` · `NavSection` · `NavItem` | 왼쪽 메뉴 + 본문. `collapsed` 로 아이콘만(720px 아래는 저절로) |
 | `PageHeader` · `Page` · `DescriptionList` | 화면 제목·설명·동작, 본문 여백, 키-값 |
-| `Tooltip` · `Truncate` | 말풍선(올리기·초점, Esc, 대화상자 위층) — 보충 설명만. Truncate 는 길면 말줄임하고 **잘렸을 때만** 전체를 말풍선으로(`lines` 여러 줄) |
+| `Tooltip` · `Truncate` | 말풍선(올리기·초점, Esc, 대화상자 위층, 겹치면 가장 안쪽 하나만) — 보충 설명만. Truncate 는 길면 말줄임하고 **잘렸을 때만** 전체를 말풍선으로(`lines` 여러 줄) |
 | `Time` · `format*` | `<time>` + 상대 시각(30초마다 함께 갱신) + 말풍선 전체 시각. `formatRelative` `formatDate` `formatTime` `formatDateTime` `formatNumber` `formatPercent` `formatBytes` `formatDuration` |
 | `CodeBlock` · `InlineCode` · `CopyButton` · `CopyValue` | 코드·로그 칸(`title`, 복사, `wrap`, `maxHeight`, `tone="terminal"`, `placeholder`), 글 사이 코드, 복사(1.5초 「복사했습니다」 + 읽어 주기), 경로·id(말줄임 + 복사) |
 | `Disclosure` | 접고 펴는 칸 — `<details>` 대신(aria-expanded·region), `meta` 개수, `variant="plain"` |
