@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { IconButton } from './Button';
 import { cx } from './cx';
 
@@ -32,6 +32,11 @@ export function Dialog({ open, onClose, title, description, footer, size = 'md',
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
+  // `{열림 && <Dialog open …/>}` 처럼 통째로 사라질 때 — 문서에서 빠지기 전에 닫아야 브라우저가 초점을 연 버튼으로 돌려준다
+  useLayoutEffect(() => {
+    const d = ref.current;
+    return () => d?.close();
+  }, []);
   return (
     <dialog
       ref={ref}
